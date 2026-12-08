@@ -15,3 +15,7 @@ SARIF_REPORTER: true
 # lychee checks external websites: its count can change without any code change, so it reports without blocking
 DISABLE_ERRORS_LINTERS:
   - SPELL_LYCHEE
+
+# HACKATHON_GREP reports every line containing HACKATHON-TODO
+PLUGINS:
+  - https://raw.githubusercontent.com/nvuillam/megalinter-training-config/main/mega-linter-plugin-hackathon/hackathon.megalinter-descriptor.yml
