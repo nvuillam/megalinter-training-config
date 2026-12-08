@@ -1,0 +1,44 @@
+{
+  "id": 28993201,
+  "name": "Require MegaLinter on main",
+  "target": "branch",
+  "source_type": "Repository",
+  "source": "nvuillam/megalinter-training-cli",
+  "enforcement": "active",
+  "conditions": {
+    "ref_name": {
+      "exclude": [],
+      "include": [
+        "refs/heads/main"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "type": "required_status_checks",
+      "parameters": {
+        "strict_required_status_checks_policy": false,
+        "do_not_enforce_on_create": false,
+        "required_status_checks": [
+          {
+            "context": "MegaLinter",
+            "integration_id": 15368
+          }
+        ]
+      }
+    }
+  ],
+  "node_id": "RRS_lACqUmVwb3NpdG9yec5YsLIszgG6ZrE",
+  "created_at": "2026-12-08T06:03:25.107+01:00",
+  "updated_at": "2026-12-08T06:03:25.157+01:00",
+  "bypass_actors": [],
+  "current_user_can_bypass": "never",
+  "_links": {
+    "self": {
+      "href": "https://api.github.com/repos/nvuillam/megalinter-training-cli/rulesets/28993201"
+    },
+    "html": {
+      "href": "https://github.com/nvuillam/megalinter-training-cli/rules/28993201"
+    }
+  }
+}
