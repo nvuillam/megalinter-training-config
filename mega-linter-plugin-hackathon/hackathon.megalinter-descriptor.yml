@@ -1,0 +1,29 @@
+# MegaLinter plugin: reports every line containing HACKATHON-TODO
+# https://megalinter.io/latest/plugins/
+---
+descriptor_id: HACKATHON
+descriptor_type: other
+# Every file, whatever its type
+file_extensions:
+  - "*"
+linters:
+  - linter_name: grep
+    name: HACKATHON_GREP
+    linter_url: https://www.gnu.org/software/grep/
+    cli_lint_mode: list_of_files
+    cli_executable: bash
+    # grep exits with 0 when it finds a line: invert it, so a found line fails the linter.
+    # -H prints the file name even when there is a single file
+    cli_lint_extra_args:
+      - "-c"
+      - 'grep -Hn -e HACKATHON-TODO "$@"; case $? in 0) exit 1 ;; 1) exit 0 ;; *) exit 2 ;; esac'
+      - hackathon-grep
+    cli_lint_errors_count: regex_count
+    cli_lint_errors_regex: "(?m)^.+?:[0-9]+:"
+    cli_executable_version: grep
+    cli_executable_help: grep
+    # The grep of the MegaLinter images is BusyBox: it has no --version, but --help prints the version
+    cli_version_arg_name: "--help"
+    examples:
+      - grep -Hn -e HACKATHON-TODO myfile.py
+# No install section: bash and grep are already in the MegaLinter images
