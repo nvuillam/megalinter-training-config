@@ -1,0 +1,28 @@
+# MegaLinter settings shared by every Patchwork repository
+#
+# A repository uses them with this line of its .mega-linter.yml:
+# EXTENDS: https://raw.githubusercontent.com/nvuillam/megalinter-training-config/main/mega-linter-base.yml
+#
+# A variable that the repository also defines replaces the one of this file
+---
+# all, none, or list of linter keys
+APPLY_FIXES: all
+
+DISABLE_LINTERS:
+  # Slow, Trivy and OSV-Scanner find the same vulnerabilities
+  - REPOSITORY_GRYPE
+  # These fail when a website does
+  - TERRAFORM_TFLINT
+  - KUBERNETES_KUBECONFORM
+  - JSON_V8R
+  - YAML_V8R
+
+# The MegaLinter skills are third-party copies that `skills update` overwrites, so fixes made here would be lost:
+# their two identical copies count as duplicates, their technical words as typos, and the hashes of skills-lock.json as secrets
+FILTER_REGEX_EXCLUDE: (\.agents/|\.claude/skills/|skills-lock\.json)
+
+SHOW_ELAPSED_TIME: true
+
+# lychee checks external websites: its count changes without any code change, it reports without blocking
+DISABLE_ERRORS_LINTERS:
+  - SPELL_LYCHEE
